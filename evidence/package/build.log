@@ -1,0 +1,304 @@
+$ .venv/bin/python -m build
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for sdist...
+running egg_info
+creating src/weightreplay.egg-info
+writing src/weightreplay.egg-info/PKG-INFO
+writing dependency_links to src/weightreplay.egg-info/dependency_links.txt
+writing entry points to src/weightreplay.egg-info/entry_points.txt
+writing requirements to src/weightreplay.egg-info/requires.txt
+writing top-level names to src/weightreplay.egg-info/top_level.txt
+writing manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+reading manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.json' under directory 'evidence'
+warning: no previously-included files matching '*.html' found under directory 'evidence'
+no previously-included directories found matching '.venv'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing src/weightreplay.egg-info/PKG-INFO
+writing dependency_links to src/weightreplay.egg-info/dependency_links.txt
+writing entry points to src/weightreplay.egg-info/entry_points.txt
+writing requirements to src/weightreplay.egg-info/requires.txt
+writing top-level names to src/weightreplay.egg-info/top_level.txt
+reading manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.json' under directory 'evidence'
+warning: no previously-included files matching '*.html' found under directory 'evidence'
+no previously-included directories found matching '.venv'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+running check
+creating weightreplay-1.0.0
+creating weightreplay-1.0.0/.streamlit
+creating weightreplay-1.0.0/docs
+creating weightreplay-1.0.0/evidence/environment
+creating weightreplay-1.0.0/evidence/package
+creating weightreplay-1.0.0/evidence/performance
+creating weightreplay-1.0.0/evidence/review
+creating weightreplay-1.0.0/evidence/screenshots
+creating weightreplay-1.0.0/evidence/tests
+creating weightreplay-1.0.0/evidence/ui
+creating weightreplay-1.0.0/fixtures
+creating weightreplay-1.0.0/fixtures/WR-A-flat
+creating weightreplay-1.0.0/fixtures/WR-B-drift
+creating weightreplay-1.0.0/fixtures/WR-C-rotation
+creating weightreplay-1.0.0/fixtures/WR-D-cash-constraint
+creating weightreplay-1.0.0/fixtures/WR-E-drawdown
+creating weightreplay-1.0.0/fixtures/WR-F-cash-only
+creating weightreplay-1.0.0/scripts
+creating weightreplay-1.0.0/src/weightreplay
+creating weightreplay-1.0.0/src/weightreplay.egg-info
+creating weightreplay-1.0.0/src/weightreplay/engine
+creating weightreplay-1.0.0/src/weightreplay/io
+creating weightreplay-1.0.0/src/weightreplay/ui
+creating weightreplay-1.0.0/tests
+copying files to weightreplay-1.0.0...
+copying CHANGELOG.md -> weightreplay-1.0.0
+copying LICENSE -> weightreplay-1.0.0
+copying MANIFEST.in -> weightreplay-1.0.0
+copying README.md -> weightreplay-1.0.0
+copying THIRD_PARTY_NOTICES.md -> weightreplay-1.0.0
+copying app.py -> weightreplay-1.0.0
+copying pyproject.toml -> weightreplay-1.0.0
+copying requirements.in -> weightreplay-1.0.0
+copying requirements.lock -> weightreplay-1.0.0
+copying .streamlit/config.toml -> weightreplay-1.0.0/.streamlit
+copying docs/RUNBOOK.md -> weightreplay-1.0.0/docs
+copying evidence/environment/T001_ENV.md -> weightreplay-1.0.0/evidence/environment
+copying evidence/package/SHA256SUMS.txt -> weightreplay-1.0.0/evidence/package
+copying evidence/package/build.log -> weightreplay-1.0.0/evidence/package
+copying evidence/package/install-smoke.log -> weightreplay-1.0.0/evidence/package
+copying evidence/performance/T013_PERFORMANCE.md -> weightreplay-1.0.0/evidence/performance
+copying evidence/review/INDEPENDENT_REVIEW.md -> weightreplay-1.0.0/evidence/review
+copying evidence/review/RE_REVIEW_R1.md -> weightreplay-1.0.0/evidence/review
+copying evidence/review/T014R_REPRODUCERS.md -> weightreplay-1.0.0/evidence/review
+copying evidence/review/t014r_reproducers.py -> weightreplay-1.0.0/evidence/review
+copying evidence/screenshots/README.md -> weightreplay-1.0.0/evidence/screenshots
+copying evidence/tests/T006_ORACLE.log -> weightreplay-1.0.0/evidence/tests
+copying evidence/tests/T012_E2E.log -> weightreplay-1.0.0/evidence/tests
+copying evidence/ui/T009_STARTUP.log -> weightreplay-1.0.0/evidence/ui
+copying fixtures/.gitkeep -> weightreplay-1.0.0/fixtures
+copying fixtures/README.md -> weightreplay-1.0.0/fixtures
+copying fixtures/WR-A-flat/README.md -> weightreplay-1.0.0/fixtures/WR-A-flat
+copying fixtures/WR-A-flat/config.json -> weightreplay-1.0.0/fixtures/WR-A-flat
+copying fixtures/WR-A-flat/prices.csv -> weightreplay-1.0.0/fixtures/WR-A-flat
+copying fixtures/WR-A-flat/targets.json -> weightreplay-1.0.0/fixtures/WR-A-flat
+copying fixtures/WR-B-drift/README.md -> weightreplay-1.0.0/fixtures/WR-B-drift
+copying fixtures/WR-B-drift/config.json -> weightreplay-1.0.0/fixtures/WR-B-drift
+copying fixtures/WR-B-drift/prices.csv -> weightreplay-1.0.0/fixtures/WR-B-drift
+copying fixtures/WR-B-drift/targets.json -> weightreplay-1.0.0/fixtures/WR-B-drift
+copying fixtures/WR-C-rotation/README.md -> weightreplay-1.0.0/fixtures/WR-C-rotation
+copying fixtures/WR-C-rotation/config.json -> weightreplay-1.0.0/fixtures/WR-C-rotation
+copying fixtures/WR-C-rotation/prices.csv -> weightreplay-1.0.0/fixtures/WR-C-rotation
+copying fixtures/WR-C-rotation/targets.json -> weightreplay-1.0.0/fixtures/WR-C-rotation
+copying fixtures/WR-D-cash-constraint/README.md -> weightreplay-1.0.0/fixtures/WR-D-cash-constraint
+copying fixtures/WR-D-cash-constraint/config.json -> weightreplay-1.0.0/fixtures/WR-D-cash-constraint
+copying fixtures/WR-D-cash-constraint/prices.csv -> weightreplay-1.0.0/fixtures/WR-D-cash-constraint
+copying fixtures/WR-D-cash-constraint/targets.json -> weightreplay-1.0.0/fixtures/WR-D-cash-constraint
+copying fixtures/WR-E-drawdown/README.md -> weightreplay-1.0.0/fixtures/WR-E-drawdown
+copying fixtures/WR-E-drawdown/config.json -> weightreplay-1.0.0/fixtures/WR-E-drawdown
+copying fixtures/WR-E-drawdown/prices.csv -> weightreplay-1.0.0/fixtures/WR-E-drawdown
+copying fixtures/WR-E-drawdown/targets.json -> weightreplay-1.0.0/fixtures/WR-E-drawdown
+copying fixtures/WR-F-cash-only/README.md -> weightreplay-1.0.0/fixtures/WR-F-cash-only
+copying fixtures/WR-F-cash-only/config.json -> weightreplay-1.0.0/fixtures/WR-F-cash-only
+copying fixtures/WR-F-cash-only/prices.csv -> weightreplay-1.0.0/fixtures/WR-F-cash-only
+copying fixtures/WR-F-cash-only/targets.json -> weightreplay-1.0.0/fixtures/WR-F-cash-only
+copying scripts/benchmark_replay.py -> weightreplay-1.0.0/scripts
+copying scripts/make_review_packs.py -> weightreplay-1.0.0/scripts
+copying scripts/render_ui_evidence.py -> weightreplay-1.0.0/scripts
+copying scripts/verify_release.py -> weightreplay-1.0.0/scripts
+copying src/weightreplay/__init__.py -> weightreplay-1.0.0/src/weightreplay
+copying src/weightreplay/__main__.py -> weightreplay-1.0.0/src/weightreplay
+copying src/weightreplay/cli.py -> weightreplay-1.0.0/src/weightreplay
+copying src/weightreplay/contracts.py -> weightreplay-1.0.0/src/weightreplay
+copying src/weightreplay/validation.py -> weightreplay-1.0.0/src/weightreplay
+copying src/weightreplay.egg-info/PKG-INFO -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay.egg-info/SOURCES.txt -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay.egg-info/dependency_links.txt -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay.egg-info/entry_points.txt -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay.egg-info/requires.txt -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay.egg-info/top_level.txt -> weightreplay-1.0.0/src/weightreplay.egg-info
+copying src/weightreplay/engine/__init__.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/engine/execution.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/engine/metrics.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/engine/replay.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/engine/state.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/engine/witness.py -> weightreplay-1.0.0/src/weightreplay/engine
+copying src/weightreplay/io/__init__.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/_input.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/exports.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/hashing.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/loading.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/prices_csv.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/io/targets_json.py -> weightreplay-1.0.0/src/weightreplay/io
+copying src/weightreplay/ui/__init__.py -> weightreplay-1.0.0/src/weightreplay/ui
+copying src/weightreplay/ui/charts.py -> weightreplay-1.0.0/src/weightreplay/ui
+copying src/weightreplay/ui/views.py -> weightreplay-1.0.0/src/weightreplay/ui
+copying tests/oracle_reference.py -> weightreplay-1.0.0/tests
+copying tests/test_accounting.py -> weightreplay-1.0.0/tests
+copying tests/test_cli.py -> weightreplay-1.0.0/tests
+copying tests/test_contracts.py -> weightreplay-1.0.0/tests
+copying tests/test_exports.py -> weightreplay-1.0.0/tests
+copying tests/test_fixtures_load.py -> weightreplay-1.0.0/tests
+copying tests/test_import.py -> weightreplay-1.0.0/tests
+copying tests/test_import_lines.py -> weightreplay-1.0.0/tests
+copying tests/test_integration.py -> weightreplay-1.0.0/tests
+copying tests/test_limits.py -> weightreplay-1.0.0/tests
+copying tests/test_metrics.py -> weightreplay-1.0.0/tests
+copying tests/test_oracle.py -> weightreplay-1.0.0/tests
+copying tests/test_replay.py -> weightreplay-1.0.0/tests
+copying tests/test_review_regressions.py -> weightreplay-1.0.0/tests
+copying tests/test_smoke.py -> weightreplay-1.0.0/tests
+copying tests/test_ui_smoke.py -> weightreplay-1.0.0/tests
+copying tests/test_witness.py -> weightreplay-1.0.0/tests
+Writing weightreplay-1.0.0/setup.cfg
+Creating tar archive
+removing 'weightreplay-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for wheel...
+running egg_info
+writing src/weightreplay.egg-info/PKG-INFO
+writing dependency_links to src/weightreplay.egg-info/dependency_links.txt
+writing entry points to src/weightreplay.egg-info/entry_points.txt
+writing requirements to src/weightreplay.egg-info/requires.txt
+writing top-level names to src/weightreplay.egg-info/top_level.txt
+reading manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.json' under directory 'evidence'
+warning: no previously-included files matching '*.html' found under directory 'evidence'
+no previously-included directories found matching '.venv'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/weightreplay
+copying src/weightreplay/validation.py -> build/lib/weightreplay
+copying src/weightreplay/contracts.py -> build/lib/weightreplay
+copying src/weightreplay/cli.py -> build/lib/weightreplay
+copying src/weightreplay/__main__.py -> build/lib/weightreplay
+copying src/weightreplay/__init__.py -> build/lib/weightreplay
+creating build/lib/weightreplay/ui
+copying src/weightreplay/ui/views.py -> build/lib/weightreplay/ui
+copying src/weightreplay/ui/charts.py -> build/lib/weightreplay/ui
+copying src/weightreplay/ui/__init__.py -> build/lib/weightreplay/ui
+creating build/lib/weightreplay/io
+copying src/weightreplay/io/targets_json.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/prices_csv.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/loading.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/hashing.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/exports.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/_input.py -> build/lib/weightreplay/io
+copying src/weightreplay/io/__init__.py -> build/lib/weightreplay/io
+creating build/lib/weightreplay/engine
+copying src/weightreplay/engine/witness.py -> build/lib/weightreplay/engine
+copying src/weightreplay/engine/state.py -> build/lib/weightreplay/engine
+copying src/weightreplay/engine/replay.py -> build/lib/weightreplay/engine
+copying src/weightreplay/engine/metrics.py -> build/lib/weightreplay/engine
+copying src/weightreplay/engine/execution.py -> build/lib/weightreplay/engine
+copying src/weightreplay/engine/__init__.py -> build/lib/weightreplay/engine
+running egg_info
+writing src/weightreplay.egg-info/PKG-INFO
+writing dependency_links to src/weightreplay.egg-info/dependency_links.txt
+writing entry points to src/weightreplay.egg-info/entry_points.txt
+writing requirements to src/weightreplay.egg-info/requires.txt
+writing top-level names to src/weightreplay.egg-info/top_level.txt
+reading manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.json' under directory 'evidence'
+warning: no previously-included files matching '*.html' found under directory 'evidence'
+no previously-included directories found matching '.venv'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'src/weightreplay.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/weightreplay
+creating build/bdist.linux-x86_64/wheel/weightreplay/engine
+copying build/lib/weightreplay/engine/__init__.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+copying build/lib/weightreplay/engine/execution.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+copying build/lib/weightreplay/engine/metrics.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+copying build/lib/weightreplay/engine/replay.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+copying build/lib/weightreplay/engine/state.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+copying build/lib/weightreplay/engine/witness.py -> build/bdist.linux-x86_64/wheel/./weightreplay/engine
+creating build/bdist.linux-x86_64/wheel/weightreplay/io
+copying build/lib/weightreplay/io/__init__.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/_input.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/exports.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/hashing.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/loading.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/prices_csv.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+copying build/lib/weightreplay/io/targets_json.py -> build/bdist.linux-x86_64/wheel/./weightreplay/io
+creating build/bdist.linux-x86_64/wheel/weightreplay/ui
+copying build/lib/weightreplay/ui/__init__.py -> build/bdist.linux-x86_64/wheel/./weightreplay/ui
+copying build/lib/weightreplay/ui/charts.py -> build/bdist.linux-x86_64/wheel/./weightreplay/ui
+copying build/lib/weightreplay/ui/views.py -> build/bdist.linux-x86_64/wheel/./weightreplay/ui
+copying build/lib/weightreplay/__init__.py -> build/bdist.linux-x86_64/wheel/./weightreplay
+copying build/lib/weightreplay/__main__.py -> build/bdist.linux-x86_64/wheel/./weightreplay
+copying build/lib/weightreplay/cli.py -> build/bdist.linux-x86_64/wheel/./weightreplay
+copying build/lib/weightreplay/contracts.py -> build/bdist.linux-x86_64/wheel/./weightreplay
+copying build/lib/weightreplay/validation.py -> build/bdist.linux-x86_64/wheel/./weightreplay
+running install_egg_info
+Copying src/weightreplay.egg-info to build/bdist.linux-x86_64/wheel/./weightreplay-1.0.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/weightreplay-1.0.0.dist-info/WHEEL
+creating '/home/hatch/workspace/p054-establishment/P054-weightreplay/dist/.tmp-aw6hyrqs/weightreplay-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'weightreplay/__init__.py'
+adding 'weightreplay/__main__.py'
+adding 'weightreplay/cli.py'
+adding 'weightreplay/contracts.py'
+adding 'weightreplay/validation.py'
+adding 'weightreplay/engine/__init__.py'
+adding 'weightreplay/engine/execution.py'
+adding 'weightreplay/engine/metrics.py'
+adding 'weightreplay/engine/replay.py'
+adding 'weightreplay/engine/state.py'
+adding 'weightreplay/engine/witness.py'
+adding 'weightreplay/io/__init__.py'
+adding 'weightreplay/io/_input.py'
+adding 'weightreplay/io/exports.py'
+adding 'weightreplay/io/hashing.py'
+adding 'weightreplay/io/loading.py'
+adding 'weightreplay/io/prices_csv.py'
+adding 'weightreplay/io/targets_json.py'
+adding 'weightreplay/ui/__init__.py'
+adding 'weightreplay/ui/charts.py'
+adding 'weightreplay/ui/views.py'
+adding 'weightreplay-1.0.0.dist-info/licenses/LICENSE'
+adding 'weightreplay-1.0.0.dist-info/METADATA'
+adding 'weightreplay-1.0.0.dist-info/WHEEL'
+adding 'weightreplay-1.0.0.dist-info/entry_points.txt'
+adding 'weightreplay-1.0.0.dist-info/top_level.txt'
+adding 'weightreplay-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built weightreplay-1.0.0.tar.gz and weightreplay-1.0.0-py3-none-any.whl
+build_exit=0
+$ ls -l dist
+total 144
+-rw-rw---- 1 root root  34986 Dec 20 05:01 weightreplay-1.0.0-py3-none-any.whl
+-rw-rw---- 1 root root 107181 Dec 20 05:01 weightreplay-1.0.0.tar.gz
+$ sdist html count (must be 0)
+0

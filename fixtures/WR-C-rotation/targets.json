@@ -1,0 +1,8 @@
+{
+  "schema": "weightreplay.targets/v1",
+  "base_currency": "USD",
+  "schedule": [
+    {"decision_date": "2026-01-05", "weights": {"AAA": "0.8"}},
+    {"decision_date": "2026-01-07", "weights": {"BBB": "0.8"}}
+  ]
+}

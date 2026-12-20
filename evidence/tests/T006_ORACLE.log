@@ -1,0 +1,79 @@
+db877884708c5e3ebc4f3200a6ef4595baefa34f
+P054-T006 base commit above. Frozen spec 1.0.0.
+94 hand assertions across 6 cases. Two batches of 120 scenarios, seeds 20261220 and 20261221.
+
+$ .venv/bin/python -m pytest tests/test_oracle.py -q --tb=line
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: scenario 6, date 2026-01-09, symbol (portfolio), field cash_close: oracle=4E-46, engine=0E-45
+    assert 565 == 0
+----------------------------- Captured stdout call -----------------------------
+240 scenarios, 70247 field comparisons, 565 mismatches
+/home/hatch/workspace/p054-establishment/P054-weightreplay/tests/test_oracle.py:392: AssertionError: scenario 6, date 2026-01-09, symbol (portfolio), field cash_close: oracle=4E-46, engine=0E-45
+=========================== short test summary info ============================
+FAILED tests/test_oracle.py::test_seeded_field_comparison - AssertionError: s...
+1 failed, 7 passed in 0.86s
+exit 1
+
+$ .venv/bin/python -m pytest -q --tb=line
+........................................................................ [ 56%]
+..................................F.....................                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: scenario 6, date 2026-01-09, symbol (portfolio), field cash_close: oracle=4E-46, engine=0E-45
+    assert 565 == 0
+----------------------------- Captured stdout call -----------------------------
+240 scenarios, 70247 field comparisons, 565 mismatches
+/home/hatch/workspace/p054-establishment/P054-weightreplay/tests/test_oracle.py:392: AssertionError: scenario 6, date 2026-01-09, symbol (portfolio), field cash_close: oracle=4E-46, engine=0E-45
+=========================== short test summary info ============================
+FAILED tests/test_oracle.py::test_seeded_field_comparison - AssertionError: s...
+1 failed, 127 passed in 0.82s
+exit 1
+
+$ .venv/bin/ruff check tests/
+All checks passed!
+exit 0
+
+Minimal cash_close reproducer (verified with both replay functions)
+AAA open=close=175 on 2026-01-02 and 2026-01-05. Decision on 2026-01-02: AAA=1.00.
+Capital=89050, commission=146 bps, slippage=122 bps.
+On 2026-01-05, oracle cash_close=1E-45, engine cash_close=0.
+
+Source SHA-256
+8c6afeb8a795ae9d42c28315d001567d44db30268b8878b3fc1820d53c145bec  tests/oracle_reference.py
+940e739f261dfe9cebdde05fa6e017209d7f7e9323bda116f03eacfbd293ddc5  tests/test_oracle.py
+
+FIX-P054-01
+
+$ .venv/bin/python -m pytest tests/test_oracle.py -q
+.........                                                                [100%]
+9 passed in 2.69s
+exit 0
+
+$ .venv/bin/python -m pytest tests/test_oracle.py -q -rP
+.........                                                                [100%]
+==================================== PASSES ====================================
+_________________________ test_seeded_field_comparison _________________________
+----------------------------- Captured stdout call -----------------------------
+240 scenarios, 70247 field comparisons, 1362 exact mismatches, maximum exact-mismatch magnitude 4E-45, 0 tolerance mismatches
+9 passed in 3.12s
+exit 0
+
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 55%]
+.........................................................                [100%]
+129 passed in 3.15s
+exit 0
+
+$ .venv/bin/ruff check .
+All checks passed!
+exit 0
+
+With precision-50 Decimal arithmetic, independent operation orderings propagate
+rounding from target quantities and buy scaling into downstream fields. The
+seeded comparison now applies the BOOK §5.7 absolute tolerance of 1e-30 to every
+Decimal field and tracks every canonical-string mismatch. The original count
+of 565 already allowed tolerance for selected fields, while the new count of
+1362 includes differences in those fields. Non-Decimal fields and all 94 hand
+assertions retain exact comparisons. The regression verifies exact engine cash
+of zero, oracle cash within tolerance, and a binding cash constraint for both
+implementations on 2026-01-05.

@@ -1,0 +1,2 @@
+ee4d716330a2998a0f3a36ababc19bdd750bda6b52372d4bb352dd9252f63090  weightreplay-1.0.0-py3-none-any.whl
+1c88acdc3efa5be37a4a360e2b5a551fdee8f4d7955d4b44ff5a071062493174  weightreplay-1.0.0.tar.gz

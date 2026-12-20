@@ -1,0 +1,92 @@
+P054-T017 gate log — 2026-12-20
+HEAD: cdac86eecaf8c551d2a63420c1773e1cfa7b72eb
+environment: Linux 7.0.0-58-generic x86_64 python=3.12.3 cpus=4
+
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+...............................................................          [100%]
+279 passed in 10.40s
+pytest_exit=0
+
+$ .venv/bin/python -m ruff check src tests app.py scripts
+All checks passed!
+ruff_exit=0
+
+$ .venv/bin/python scripts/verify_release.py
+PASS  (a) full pytest (BOOK §12)
+      ........................................................................ [ 77%]
+      ...............................................................          [100%]
+      279 passed in 9.21s
+PASS  (b) presets vs oracle (BOOK §9)
+      WR-A-flat: 196 fields compared, 0 mismatches
+      WR-B-drift: 196 fields compared, 0 mismatches
+      WR-C-rotation: 174 fields compared, 0 mismatches
+      WR-D-cash-constraint: 144 fields compared, 0 mismatches
+      WR-E-drawdown: 118 fields compared, 0 mismatches
+      WR-F-cash-only: 148 fields compared, 0 mismatches
+PASS  (c) determinism 20x (BOOK §12)
+      WR-C 20 runs -> 1 distinct result_sha256
+PASS  (d) BOOK §7 worked example
+      qty=ok
+      exec=ok
+      commission=ok
+      slippage=ok
+      cash=ok
+      equity=ok
+      return=ok
+      buy_turnover=ok
+PASS  (e) performance <=5s (BOOK §12)
+      best_elapsed_s=0.219672
+      median_elapsed_s=0.220728
+      target_5s=PASS
+PASS  (f) no-network + offline report (BOOK §10)
+      no-network replay run_id: cd2adb656f89288c
+      NO-NETWORK SMOKE OK
+PASS  (g) docs/links/honesty
+      README.md: present (11785 bytes), phrases ok
+      LICENSE: present (1082 bytes), phrases ok
+      THIRD_PARTY_NOTICES.md: present (2071 bytes), phrases ok
+      docs/RUNBOOK.md: present (6418 bytes), phrases ok
+      CHANGELOG.md: present (3511 bytes), phrases ok
+PASS  (h) packaging metadata
+      version 1.0.0: ok
+      entry point: ok
+      pydantic pin: ok
+      MANIFEST covers fixtures: ok
+      MANIFEST covers evidence: ok
+      MANIFEST covers docs: ok
+      MANIFEST covers app.py: ok
+verify_release: PASS (8/8 gates passed)
+verify_exit=0
+
+$ .venv/bin/python -m pytest tests/test_oracle.py::test_seeded_field_comparison tests/test_oracle.py::test_high_commission_oracle_parity -q -s
+240 scenarios, 85433 field comparisons, 6117 exact mismatches, maximum exact-mismatch magnitude 1E-44, 0 tolerance mismatches
+.120 high-commission scenarios (39 fail-closed parity, 9 lambda==0 days, 8 residue trade rows), 21128 field comparisons, 3463 exact mismatches, maximum exact-mismatch magnitude 3E-45, 0 tolerance mismatches
+.
+2 passed in 1.19s
+oracle_exit=0
+
+$ .venv/bin/python evidence/review/t014r_reproducers.py
+error: bad_targets.json line 1 field 'schedule[0].weights.A': weights must be finite decimals in [0, 1]
+error: 2026-01-03: sell commissions exceed available cash; refusing to let cash go negative
+error: missing.csv field 'file': could not read input file
+R-P0-1 CLOSED :: shares_day3=0.0000000000000000000000000000000000000000000000000000000001 final_equity=200
+R-P1-1 CLOSED :: cagr>1e300=True volatility=None sharpe=None
+R-P1-2 CLOSED :: equity_day3=0 return_day4=None return_count=2
+R-P1-3 CLOSED :: commission_15000_accepted=True slippage_10000_rejected=True cash_day2=75 cash_day3=70 sell_exceeds_cash_fail_closed=True
+R-P1-4 CLOSED :: line=8 field=schedule[0].weights.A duplicate_line=9 duplicate_field=A
+R-P1-5 CLOSED :: max_drawdown=-0.3 min_engine_drawdown=-0.3 gaps_stored=True total_traded=10000 chart_uses_engine_drawdown=True
+R-P1-6 CLOSED :: normalized_first=1.0 normalized_series=['1', '1.1', '1.3', '0.91', '1.05'] ledger_header_has_series=True positions_header_has_gaps=True ui_toggle=True
+R-P2-1 CLOSED :: field=rows line=50002
+BOOK-7 CLOSED :: qty=50 exec=100.05 commission=5.0025 slippage=2.5 cash=4992.4975 equity=10492.4975 return=0.04924975 buy_turnover=0.5
+EXIT-CODES CLOSED :: validation=2 invariant=3 io=4
+ALL_CLOSED True failed=[]
+reproducers_exit=0
+
+$ .venv/bin/python evidence/review/r1_reproducers.py
+R1-B1 CLOSED :: engine_trades=2 oracle_trades=2 trade_count=2 lambda_day3=0
+R1-B2 CLOSED :: lambda_day3=1 cash_constraint=False engine_trades=3 oracle_trades=3
+ALL_CLOSED True
+r1_reproducers_exit=0

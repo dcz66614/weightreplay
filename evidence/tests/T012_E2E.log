@@ -1,0 +1,55 @@
+P054-T012 end-to-end regression, frozen spec 1.0.0
+Base commit 828eab5acb60692d3e9550af5ff77eaac4e4be6f
+
+$ .venv/bin/python -m pytest tests/test_integration.py -q
+...................                                                      [100%]
+19 passed in 3.10s
+exit 0
+
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 91%]
+....................                                                     [100%]
+236 passed in 9.43s
+exit 0
+
+$ .venv/bin/ruff check .
+All checks passed!
+exit 0
+
+$ .venv/bin/python scripts/render_ui_evidence.py
+Generated offline UI evidence in evidence/screenshots
+exit 0
+
+$ .venv/bin/python -c '
+from pathlib import Path
+
+root = Path("evidence/screenshots")
+presets = ("WR-B-drift", "WR-D-cash-constraint")
+names = ("equity", "target", "executed", "drifted", "turnover-cost", "report")
+paths = [root / "README.md", *(root / preset / f"{name}.html" for preset in presets for name in names)]
+for path in paths:
+    assert path.is_file() and path.stat().st_size > 0, path
+    print(path)
+print(f"Verified {len(paths) - 1} offline HTML files and their index.")
+'
+evidence/screenshots/README.md
+evidence/screenshots/WR-B-drift/equity.html
+evidence/screenshots/WR-B-drift/target.html
+evidence/screenshots/WR-B-drift/executed.html
+evidence/screenshots/WR-B-drift/drifted.html
+evidence/screenshots/WR-B-drift/turnover-cost.html
+evidence/screenshots/WR-B-drift/report.html
+evidence/screenshots/WR-D-cash-constraint/equity.html
+evidence/screenshots/WR-D-cash-constraint/target.html
+evidence/screenshots/WR-D-cash-constraint/executed.html
+evidence/screenshots/WR-D-cash-constraint/drifted.html
+evidence/screenshots/WR-D-cash-constraint/turnover-cost.html
+evidence/screenshots/WR-D-cash-constraint/report.html
+Verified 12 offline HTML files and their index.
+exit 0
+
+$ sha256sum tests/test_integration.py
+c87283cdedfc61763dda6ee243e0c9c113f2182e5fdd995ac0f8554b06da5e05  tests/test_integration.py
+exit 0

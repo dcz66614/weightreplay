@@ -1,0 +1,12 @@
+# Runtime
+pydantic==2.14.4
+
+# Local UI
+streamlit==1.68.0
+plotly==6.9.0
+pandas==2.3.3
+
+# Development
+pytest==9.2.0
+ruff==0.17.8
+build==1.6.1

@@ -1,0 +1,11 @@
+include LICENSE README.md CHANGELOG.md THIRD_PARTY_NOTICES.md pyproject.toml requirements.in requirements.lock app.py
+recursive-include docs *
+recursive-include fixtures *
+recursive-include evidence *.md *.txt *.log *.json *.py
+recursive-exclude evidence *.html
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include .streamlit *
+prune .venv
+global-exclude *.pyc
+global-exclude __pycache__

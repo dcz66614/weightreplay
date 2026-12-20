@@ -1,0 +1,65 @@
+P054 RC3 standalone wheel/sdist install-smoke — 2026-12-20
+HEAD: 7dfa4480058711424483fa0c5a88d01d7325aa45
+environment: Linux 7.0.0-58-generic x86_64 python=3.12.3
+
+$ .venv/bin/python -m build
+adding 'weightreplay-1.0.0.dist-info/entry_points.txt'
+adding 'weightreplay-1.0.0.dist-info/top_level.txt'
+adding 'weightreplay-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built weightreplay-1.0.0.tar.gz and weightreplay-1.0.0-py3-none-any.whl
+build_exit=0
+
+$ sha256sum dist/*
+af6ad9179a10608a39bc7cdf9aa033ba6d36e2362e95f24e818892a0cd978786  dist/weightreplay-1.0.0-py3-none-any.whl
+4b2248caf2f106b56b23ad82e90a12bdaef2dfa346d1c440061d13c8d2b8134f  dist/weightreplay-1.0.0.tar.gz
+
+$ python -m venv rc3-smoke/wheel-venv
+venv_exit=0
+$ pip install --no-deps dist/*.whl
+Processing ./dist/weightreplay-1.0.0-py3-none-any.whl
+Installing collected packages: weightreplay
+Successfully installed weightreplay-1.0.0
+wheel_install_exit=0
+$ pip install pydantic==2.14.4 (declared runtime dependency)
+Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+Successfully installed annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+pydantic_install_exit=0
+$ wheel import + CLI smoke
+import ok 1.0.0
+WR-A-flat: Flat prices isolate the cost of opening trades.
+WR-B-drift: One rising asset drifts above its executed weight.
+WR-C-rotation: Selling one asset funds the purchase of another.
+WR-D-cash-constraint: High trading costs force the engine to scale buys.
+WR-E-drawdown: A price drop produces a drawdown followed by a partial recovery.
+WR-F-cash-only: An empty target liquidates the portfolio to cash.
+wheel_cli_exit=0
+
+$ python -m venv rc3-smoke/sdist-venv
+venv_exit=0
+$ pip install --no-deps dist/*.tar.gz
+Successfully built weightreplay
+Installing collected packages: weightreplay
+Successfully installed weightreplay-1.0.0
+sdist_install_exit=0
+$ pip install pydantic==2.14.4 (declared runtime dependency)
+Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+Successfully installed annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+pydantic_install_exit=0
+$ sdist import + CLI smoke
+import ok 1.0.0
+WR-A-flat: Flat prices isolate the cost of opening trades.
+WR-B-drift: One rising asset drifts above its executed weight.
+WR-C-rotation: Selling one asset funds the purchase of another.
+WR-D-cash-constraint: High trading costs force the engine to scale buys.
+WR-E-drawdown: A price drop produces a drawdown followed by a partial recovery.
+WR-F-cash-only: An empty target liquidates the portfolio to cash.
+sdist_cli_exit=0
+
+$ sdist file list checks
+weightreplay-1.0.0/app.py
+weightreplay-1.0.0/docs/RUNBOOK.md
+weightreplay-1.0.0/evidence/package/install-smoke-rc3.log
+weightreplay-1.0.0/evidence/review/RE_REVIEW_R1.md
+weightreplay-1.0.0/evidence/tests/T006_ORACLE.log
+weightreplay-1.0.0/fixtures/WR-A-flat/prices.csv

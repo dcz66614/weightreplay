@@ -1,0 +1,8 @@
+$ timeout 10 .venv/bin/streamlit run app.py --server.address 127.0.0.1 --server.headless true --server.port 8799
+2026-12-20 04:23:01.631 Uvicorn server started on 127.0.0.1:8799
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8799
+
+  Stopping...

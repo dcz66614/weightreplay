@@ -1,0 +1,130 @@
+$ python -m venv /tmp/wr-wheel-venv
+venv_exit=0
+$ pip install --no-deps dist/*.whl
+Processing ./dist/weightreplay-1.0.0-py3-none-any.whl
+Installing collected packages: weightreplay
+Successfully installed weightreplay-1.0.0
+wheel_install_exit=0
+$ pip install pydantic==2.14.4 (declared runtime dependency)
+Collecting pydantic==2.14.4
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.14.4)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic==2.14.4)
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic==2.14.4)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic==2.14.4)
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+Successfully installed annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+dep_install_exit=0
+$ weightreplay --help
+usage: weightreplay [-h] {replay,validate,presets,replay-preset} ...
+
+Replay portfolio target weights using local files.
+
+positional arguments:
+  {replay,validate,presets,replay-preset}
+    replay              Replay and export a run bundle.
+    validate            Validate input files.
+    presets             List the six fixture presets.
+    replay-preset       Replay a fixture preset.
+
+options:
+  -h, --help            show this help message and exit
+
+Run config JSON. Defaults: initial_capital 10000.00, commission_bps 10,
+slippage_bps 5. Exit codes: 0 success, 2 input validation error, 3
+invariant/internal error, 4 usage or I/O error.
+help_exit=0
+$ python -m weightreplay presets
+WR-A-flat: Flat prices isolate the cost of opening trades.
+WR-B-drift: One rising asset drifts above its executed weight.
+WR-C-rotation: Selling one asset funds the purchase of another.
+WR-D-cash-constraint: High trading costs force the engine to scale buys.
+WR-E-drawdown: A price drop produces a drawdown followed by a partial recovery.
+WR-F-cash-only: An empty target liquidates the portfolio to cash.
+presets_exit=0
+$ weightreplay replay (WR-B fixture paths from repo)
+run_id: cd2adb656f89288ce183ed6b163d192ba21ec4b1e2f6b38caef563d734bdeb2f
+result_sha256: 651360e809856c165287e087832f24884710659f23eb30fcad143722b2f78741
+final_equity: 11250.000
+total_return: 0.125
+trade_count: 2
+first_divergence: none
+written files: result.json, summary.json, daily_ledger.csv, positions.csv, trades.csv, report.html, run_manifest.json
+replay_exit=0
+$ ls /tmp/wr-smoke-out
+daily_ledger.csv
+positions.csv
+report.html
+result.json
+run_manifest.json
+summary.json
+trades.csv
+$ metadata check
+version 1.0.0
+requires ['pydantic==2.14.4', 'streamlit==1.68.0; extra == "ui"', 'plotly==6.9.0; extra == "ui"', 'pandas==2.3.3; extra == "ui"', 'pytest==9.2.0; extra == "dev"', 'ruff==0.17.8; extra == "dev"', 'build==1.6.1; extra == "dev"']
+$ wheel contents check
+weightreplay/cli.py                            2026-12-20 04:47:50         6629
+weightreplay-1.0.0.dist-info/entry_points.txt  2026-12-20 05:01:12           55
+0
+app.py absent from wheel (expected)
+$ python -m venv /tmp/wr-sdist-venv
+$ pip install --no-deps dist/*.tar.gz
+Processing ./dist/weightreplay-1.0.0.tar.gz
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: weightreplay
+  Building wheel for weightreplay (pyproject.toml): started
+  Building wheel for weightreplay (pyproject.toml): finished with status 'done'
+  Created wheel for weightreplay: filename=weightreplay-1.0.0-py3-none-any.whl size=34986 sha256=1915f32091097feb68f1457d27c689eb54a22ffa8826bf85c592925c411f3d40
+  Stored in directory: /home/hatch/.cache/pip/wheels/17/92/36/7cc8bc852e4c8216b9feb91c7d1b63d5c5d0c5650804542642
+Successfully built weightreplay
+Installing collected packages: weightreplay
+Successfully installed weightreplay-1.0.0
+sdist_install_exit=0
+$ pip install pydantic==2.14.4
+Collecting pydantic==2.14.4
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.14.4)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic==2.14.4)
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic==2.14.4)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic==2.14.4)
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+Successfully installed annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+$ sdist import + CLI smoke
+import ok 1.0.0
+WR-A-flat: Flat prices isolate the cost of opening trades.
+WR-B-drift: One rising asset drifts above its executed weight.
+WR-C-rotation: Selling one asset funds the purchase of another.
+WR-D-cash-constraint: High trading costs force the engine to scale buys.
+WR-E-drawdown: A price drop produces a drawdown followed by a partial recovery.
+WR-F-cash-only: An empty target liquidates the portfolio to cash.
+sdist_cli_exit=0
+$ sdist file list checks
+weightreplay-1.0.0/app.py
+weightreplay-1.0.0/docs/RUNBOOK.md
+weightreplay-1.0.0/evidence/package/build.log
+weightreplay-1.0.0/evidence/review/RE_REVIEW_R1.md
+weightreplay-1.0.0/evidence/tests/T006_ORACLE.log
+weightreplay-1.0.0/fixtures/WR-A-flat/prices.csv
