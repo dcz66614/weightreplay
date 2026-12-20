@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeightReplay Report</title>
+<style>
+body { font: 1rem/1.5 system-ui, sans-serif; color: #182535; margin: 2rem auto;
+        padding: 0 1rem; max-width: 90rem; }
+section { margin-block: 2rem; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .35rem .65rem; text-align: left; border-bottom: 1px solid #d8e0e8; }
+th { background: #f2f5f8; }
+code { overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; }
+.table-scroll td { white-space: nowrap; }
+#first-divergence { border: 1px solid #d8e0e8; border-radius: .5rem; padding: 0 1rem 1rem; }
+svg { display: block; width: 100%; max-width: 40rem; background: #f2f5f8; }
+polyline { fill: none; stroke: #225da9; stroke-width: 2; }
+circle { fill: #225da9; }
+</style>
+</head>
+<body>
+<main>
+<h1>WeightReplay Report</h1>
+<p>Run ID <code>cd2adb656f89288ce183ed6b163d192ba21ec4b1e2f6b38caef563d734bdeb2f</code></p>
+<p>Base currency USD</p>
+<section><h2>Input hashes</h2><div class="table-scroll"><table><tbody><tr><th scope="row">config_sha256</th><td>18ee1723535eedb288c518eefaf37c51d8a6f16e25854298186610f6535ae064</td></tr><tr><th scope="row">prices_sha256</th><td>2786b6f5a23004f212834645851e7c003a5ceeccf15fcd62bcd1059066dfeabd</td></tr><tr><th scope="row">targets_sha256</th><td>c0110e13823d2711ebd6a5c2bd873085b10682ebecf3c890b3457bd678da3fb5</td></tr></tbody></table></div></section>
+<section><h2>Summary metrics</h2><table><tbody><tr><th scope="row">initial_capital</th><td>10000</td></tr><tr><th scope="row">final_equity</th><td>11250</td></tr><tr><th scope="row">total_return</th><td>0.125</td></tr><tr><th scope="row">cagr</th><td>377.51851826429024820576595825008682022932606215464</td></tr><tr><th scope="row">volatility</th><td>0.014262063020932136</td></tr><tr><th scope="row">sharpe</th><td>421.17440180829425</td></tr><tr><th scope="row">max_drawdown</th><td>0</td></tr><tr><th scope="row">total_commission</th><td>0</td></tr><tr><th scope="row">total_slippage_cost</th><td>0</td></tr><tr><th scope="row">total_buy_notional</th><td>10000</td></tr><tr><th scope="row">total_sell_notional</th><td>0</td></tr><tr><th scope="row">total_traded_notional</th><td>10000</td></tr><tr><th scope="row">trading_days</th><td>6</td></tr><tr><th scope="row">return_count</th><td>5</td></tr><tr><th scope="row">trade_count</th><td>2</td></tr><tr><th scope="row">cash_constraint_days</th><td>0</td></tr></tbody></table></section>
+<section><h2>Assumptions</h2><ul><li><strong>cash_return</strong> 0</li><li><strong>commission_above_100pct</strong> accepted per BOOK 6.3 (no ceiling); a rebalance whose sell commissions would drive cash negative fails closed</li><li><strong>corporate_actions</strong> PRICE_RETURN_ONLY (dividends/splits not processed)</li><li><strong>cost_model</strong> uniform commission bps on executed notional at execution price; uniform slippage bps vs open reference</li><li><strong>decimal_precision</strong> 50</li><li><strong>divergence_tolerance</strong> 0.000000001</li><li><strong>dust_rebalance</strong> deltas at or below 1e-40 relative to the position are Decimal rounding residue and treated as no trade</li><li><strong>execution_timing</strong> decision_date close -&gt; next trading day open</li><li><strong>fractional_shares</strong> allowed</li><li><strong>leverage</strong> not allowed</li><li><strong>price_basis</strong> open/close daily bars, common calendar</li><li><strong>short_selling</strong> not allowed (long-only)</li><li><strong>zero_equity_return</strong> undefined (null) when previous equity is zero; excluded from return observations</li></ul></section>
+<section id="first-divergence"><h2>First divergence</h2><p>none</p></section>
+<section><h2>Equity curve</h2><svg viewBox="0 0 640 200" role="img" aria-label="Closing equity by trading day"><polyline points="16.00,184.00 137.60,150.40 259.20,116.80 380.80,83.20 502.40,49.60 624.00,16.00" /></svg></section>
+<section><h2>Daily ledger</h2><div class="table-scroll"><table><thead><tr><th scope="col">date</th><th scope="col">pretrade_equity</th><th scope="col">post_trade_equity</th><th scope="col">cash_close</th><th scope="col">holdings_value_close</th><th scope="col">equity_close</th><th scope="col">daily_return</th><th scope="col">buy_notional</th><th scope="col">sell_notional</th><th scope="col">buy_turnover</th><th scope="col">sell_turnover</th><th scope="col">gross_turnover</th><th scope="col">commission_total</th><th scope="col">slippage_total</th><th scope="col">lambda_applied</th><th scope="col">cash_constraint</th><th scope="col">target_executed</th><th scope="col">target_cash_weight</th><th scope="col">executed_cash_weight</th><th scope="col">drifted_cash_weight</th><th scope="col">drawdown</th><th scope="col">equity_normalized</th></tr></thead><tbody><tr><td>2026-01-05</td><td>10000</td><td>10000</td><td>10000</td><td>0</td><td>10000</td><td>N/A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td><td>false</td><td>false</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2026-01-06</td><td>10000</td><td>10000</td><td>0</td><td>10250</td><td>10250</td><td>0.025</td><td>10000</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>false</td><td>true</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.025</td></tr><tr><td>2026-01-07</td><td>10250</td><td>10250</td><td>0</td><td>10500</td><td>10500</td><td>0.0243902439024390243902439024390243902439024390244</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td><td>false</td><td>false</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.05</td></tr><tr><td>2026-01-08</td><td>10500</td><td>10500</td><td>0</td><td>10750</td><td>10750</td><td>0.0238095238095238095238095238095238095238095238095</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td><td>false</td><td>false</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.075</td></tr><tr><td>2026-01-09</td><td>10750</td><td>10750</td><td>0</td><td>11000</td><td>11000</td><td>0.0232558139534883720930232558139534883720930232558</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td><td>false</td><td>false</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.1</td></tr><tr><td>2026-01-12</td><td>11000</td><td>11000</td><td>0</td><td>11250</td><td>11250</td><td>0.0227272727272727272727272727272727272727272727273</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td><td>false</td><td>false</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.125</td></tr></tbody></table></div></section>
+<section><h2>Trades</h2><div class="table-scroll"><table><thead><tr><th scope="col">date</th><th scope="col">symbol</th><th scope="col">side</th><th scope="col">requested_qty</th><th scope="col">executed_qty</th><th scope="col">reference_price</th><th scope="col">execution_price</th><th scope="col">notional_reference</th><th scope="col">commission</th><th scope="col">slippage_cost</th><th scope="col">lambda_applied</th></tr></thead><tbody><tr><td>2026-01-06</td><td>AAA</td><td>BUY</td><td>50</td><td>50</td><td>100</td><td>100</td><td>5000</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2026-01-06</td><td>BBB</td><td>BUY</td><td>100</td><td>100</td><td>50</td><td>50</td><td>5000</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></section>
+</main>
+</body>
+</html>
